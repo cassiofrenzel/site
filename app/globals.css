@@ -600,6 +600,24 @@ button {
   font-size: 13px;
 }
 
+.guri-art-section {
+  overflow: hidden;
+  background: var(--wine);
+}
+
+.guri-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1731 / 909;
+  overflow: hidden;
+  background: var(--scarlet);
+}
+
+.guri-art-frame img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
 /* News cards */
 .news-section,
 .news-index,
@@ -2140,6 +2158,14 @@ button {
     overflow: hidden;
   }
 
+  .guri-art-frame {
+    aspect-ratio: 33 / 20;
+  }
+
+  .guri-art-frame img {
+    object-position: 48% 50%;
+  }
+
   .section-heading {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -2440,6 +2466,10 @@ button {
     min-height: 64px;
     padding-inline: 16px;
     font-size: 19px;
+  }
+
+  .guri-art-frame img {
+    object-position: 50% 50%;
   }
 
   .news-card-content {

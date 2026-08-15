@@ -77,6 +77,17 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="guri-art-section" aria-label="Arte institucional do Guri Teimoso">
+        <div className="guri-art-frame" data-reveal>
+          <Image
+            src="/brand/arte-guri-teimoso.png"
+            alt="Arte institucional Guri Teimoso do Football Club Riograndense"
+            fill
+            sizes="100vw"
+          />
+        </div>
+      </section>
+
       <section className="identity-band" aria-label="Marcos da identidade do clube">
         <div className="identity-track">
           <span>117 anos de história</span><i>✦</i>
