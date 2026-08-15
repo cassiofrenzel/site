@@ -25,8 +25,8 @@ export default function ClubPage() {
           <div data-reveal>
             <h2>Guri Teimoso não é apenas um apelido.</h2>
             <p className="large-copy">
-              É a síntese afetiva de um clube que atravessou 117 anos sem abrir mão
-              de suas cores, de sua cidade e de seu lugar na história do futebol gaúcho.
+              Há mais de um século, o nome acompanha a identidade de um clube
+              profundamente ligado à cidade de Rio Grande.
             </p>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function ClubPage() {
             <div>
               <Image
                 src="/brand/escudo-riograndense.jpeg"
-                alt="Escudo oficial do Football Club Riograndense"
+                alt="Escudo do Football Club Riograndense"
                 width={1254}
                 height={1254}
                 sizes="(max-width: 820px) 70vw, 35vw"

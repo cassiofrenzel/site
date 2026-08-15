@@ -53,6 +53,6 @@ export const historyMilestones: HistoryMilestone[] = [
     year: "Hoje",
     title: "A história permanece",
     description:
-      "O Guri Teimoso segue como patrimônio esportivo e cultural de Rio Grande, pronto para novos capítulos.",
+      "O Guri Teimoso permanece como patrimônio esportivo e cultural de Rio Grande.",
   },
 ];

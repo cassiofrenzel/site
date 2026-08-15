@@ -43,7 +43,7 @@ test("renders every primary route", async () => {
     ["/historia", /O tempo passa/],
     ["/noticias", /Notícias/],
     ["/estadio", /Torquato/],
-    ["/noticias/1939-o-ano-do-titulo-gaucho", /o ano em que o extremo sul/],
+    ["/noticias/1939-o-ano-do-titulo-gaucho", /o ano em que o Riograndense conquistou o Rio Grande do Sul/],
   ];
 
   for (const [pathname, expected] of routes) {

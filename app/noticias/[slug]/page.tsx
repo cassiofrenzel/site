@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: NewsDetailProps): Promise<Met
       type: "article",
       title: article.title,
       description: article.summary,
-      publishedTime: article.publishedAt,
+      ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}),
       images,
     },
     twitter: {
@@ -72,7 +72,11 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
               </nav>
               <div className="news-meta news-meta-light">
                 <span>{article.category}</span>
-                <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt, true)}</time>
+                {article.publishedAt ? (
+                  <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt, true)}</time>
+                ) : (
+                  <strong>{article.reference}</strong>
+                )}
               </div>
               <h1>{article.title}</h1>
               <p>{article.summary}</p>
@@ -90,7 +94,7 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
               </div>
             ) : (
               <div className="article-year" aria-hidden="true" data-reveal>
-                <span>{article.publishedAt.slice(0, 4)}</span>
+                <span>{article.reference}</span>
               </div>
             )}
           </div>
@@ -98,15 +102,21 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
 
         <div className="article-layout container">
           <aside className="article-aside" data-reveal>
-            <span>FBC Riograndense</span>
-            <strong>Conteúdo demonstrativo</strong>
-            <p>Texto preparado com base no material histórico pesquisado para esta prévia.</p>
+            <span>Football Club Riograndense</span>
+            <strong>{article.highlight}</strong>
+            <Link href="/historia">Conheça nossa história <span aria-hidden="true">↗</span></Link>
           </aside>
           <div className="article-body" data-reveal>
             {article.content.map((section, index) => (
               <section key={`${article.slug}-${index}`}>
                 {section.heading ? <h2>{section.heading}</h2> : null}
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {index === 0 ? (
+                  <div className="article-highlight" aria-label={article.highlight}>
+                    <span>{article.category}</span>
+                    <strong>{article.highlight}</strong>
+                  </div>
+                ) : null}
               </section>
             ))}
             <Link className="back-link" href="/noticias">← Voltar para notícias</Link>

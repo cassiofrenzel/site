@@ -5,11 +5,12 @@ type PageHeroProps = {
   title: ReactNode;
   intro: string;
   number?: string;
+  compact?: boolean;
 };
 
-export function PageHero({ eyebrow, title, intro, number }: PageHeroProps) {
+export function PageHero({ eyebrow, title, intro, number, compact = false }: PageHeroProps) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero${compact ? " page-hero-compact" : ""}`}>
       <div className="page-hero-ring" aria-hidden="true" />
       {number ? <span className="page-hero-number" aria-hidden="true">{number}</span> : null}
       <div className="container page-hero-inner" data-reveal>

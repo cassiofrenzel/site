@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { NewsArticle } from "@/data/news";
 import { NewsCard } from "./NewsCard";
 
-const categories = ["Todas", "Memória", "Arquivo", "Patrimônio", "Clube"] as const;
+const categories = ["Todas", "Clube", "Memória", "Patrimônio", "Arquivo"] as const;
 
 export function NewsFeed({ articles }: { articles: NewsArticle[] }) {
   const [category, setCategory] = useState<(typeof categories)[number]>("Todas");

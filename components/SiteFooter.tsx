@@ -35,10 +35,6 @@ export function SiteFooter() {
             <Link href={item.href} key={item.href}>{item.label}</Link>
           ))}
         </nav>
-        <div className="social-placeholder">
-          <span>Redes oficiais</span>
-          <small>Links serão incluídos após validação do clube.</small>
-        </div>
       </div>
 
       <div className="footer-bottom container">

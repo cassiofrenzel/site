@@ -13,22 +13,14 @@ export default function NewsPage() {
   return (
     <main id="conteudo">
       <PageHero
-        eyebrow="Caderno do Guri"
-        title={<>Notícias &<br /><span>memória.</span></>}
-        intro="Uma área editorial preparada para aproximar o clube de sua comunidade e organizar seu acervo."
+        eyebrow="Football Club Riograndense"
+        title={<>Notícias</>}
+        intro="Acompanhe as novidades, histórias e comunicados do Guri Teimoso."
         number="FC"
       />
 
       <section className="section news-index">
         <div className="container">
-          <div className="content-disclaimer" data-reveal>
-            <strong>Conteúdo de demonstração</strong>
-            <p>
-              As pautas abaixo usam somente informações históricas pesquisadas.
-              Em uma próxima fase, a equipe do clube poderá publicar e atualizar
-              notícias por um painel simples.
-            </p>
-          </div>
           <NewsFeed articles={newsArticles} />
         </div>
       </section>

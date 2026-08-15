@@ -23,10 +23,9 @@ export default function HistoryPage() {
         <div className="container manifesto-grid">
           <p className="section-index">1909 → Hoje</p>
           <div data-reveal>
-            <h2>Uma história contada por marcos confirmados.</h2>
+            <h2>De 1909 até hoje.</h2>
             <p className="large-copy">
-              Esta linha do tempo evita versões controversas e dados atuais ainda
-              não validados. É uma base segura para receber o acervo oficial do clube.
+              Mais de um século de história do Football Club Riograndense no futebol gaúcho.
             </p>
           </div>
         </div>
@@ -68,16 +67,6 @@ export default function HistoryPage() {
         </div>
       </section>
 
-      <section className="source-note section">
-        <div className="container" data-reveal>
-          <span>Nota de precisão histórica</span>
-          <p>
-            O conteúdo desta prévia foi consolidado a partir de fontes históricas
-            e institucionais consultadas em agosto de 2026. Nomes, documentos e
-            detalhes adicionais serão incorporados após validação direta do clube.
-          </p>
-        </div>
-      </section>
     </main>
   );
 }

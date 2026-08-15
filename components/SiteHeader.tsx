@@ -22,6 +22,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const firstLink = useRef<HTMLAnchorElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -35,6 +36,21 @@ export function SiteHeader() {
       if (event.key === "Escape") {
         setOpen(false);
         toggle.current?.focus();
+      }
+
+      if (event.key === "Tab") {
+        const links = Array.from(menu.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
+        const first = links[0];
+        const last = links.at(-1);
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -89,9 +105,12 @@ export function SiteHeader() {
       </div>
 
       <div
+        ref={menu}
         className={`mobile-menu ${open ? "is-open" : ""}`}
         id="mobile-menu"
         aria-hidden={!open}
+        aria-modal={open || undefined}
+        role={open ? "dialog" : undefined}
       >
         <span className="mobile-menu-year" aria-hidden="true">1909</span>
         <nav aria-label="Navegação móvel">

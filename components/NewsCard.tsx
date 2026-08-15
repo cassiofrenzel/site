@@ -27,13 +27,17 @@ export function NewsCard({ article, large = false }: NewsCardProps) {
         </div>
       ) : (
         <div className="news-card-graphic" aria-hidden="true">
-          <span>{article.publishedAt.slice(0, 4)}</span>
+          <span>{article.reference}</span>
         </div>
       )}
       <div className="news-card-content">
         <div className="news-meta">
           <span>{article.category}</span>
-          <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time>
+          {article.publishedAt ? (
+            <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time>
+          ) : (
+            <strong>{article.reference}</strong>
+          )}
         </div>
         <h3>{article.title}</h3>
         <p>{article.summary}</p>

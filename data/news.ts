@@ -6,7 +6,9 @@ export type NewsArticle = {
     heading?: string;
     paragraphs: string[];
   }>;
-  publishedAt: string;
+  publishedAt?: string;
+  reference: string;
+  highlight: string;
   category: "Clube" | "Memória" | "Arquivo" | "Patrimônio";
   coverImage?: string;
   coverAlt?: string;
@@ -15,11 +17,12 @@ export type NewsArticle = {
 
 export const newsArticles: NewsArticle[] = [
   {
-    title: "1939: o ano em que o extremo sul conquistou o Rio Grande",
+    title: "1939: o ano em que o Riograndense conquistou o Rio Grande do Sul",
     slug: "1939-o-ano-do-titulo-gaucho",
     summary:
-      "A campanha que levou o Riograndense à maior conquista de sua história e eternizou uma geração escarlate.",
-    publishedAt: "2026-07-11",
+      "A campanha que eternizou o Guri Teimoso entre os campeões gaúchos.",
+    reference: "1939",
+    highlight: "Campeão Gaúcho · 1939",
     category: "Memória",
     coverImage: "/brand/escudo-riograndense.jpeg",
     coverAlt: "Escudo do Football Club Riograndense",
@@ -28,14 +31,24 @@ export const newsArticles: NewsArticle[] = [
       {
         paragraphs: [
           "O ano de 1939 ocupa o centro da memória do Football Club Riograndense. Foi quando o clube de Rio Grande alcançou o título estadual, a principal conquista de sua trajetória centenária.",
+        ],
+      },
+      {
+        heading: "O caminho até a decisão",
+        paragraphs: [
+          "Depois de terminar as edições de 1937 e 1938 como vice-campeão, o Riograndense voltou a disputar o título estadual em 1939. A persistência que já marcava a trajetória escarlate encontraria naquele ano sua maior recompensa.",
+        ],
+      },
+      {
+        heading: "A campanha decisiva",
+        paragraphs: [
           "A decisão diante do Grêmio Santanense foi disputada em uma série de três partidas. Depois de dois empates, o Riograndense venceu o encontro decisivo e levou o nome do extremo sul ao topo do futebol gaúcho.",
         ],
       },
       {
-        heading: "Um marco que atravessa gerações",
+        heading: "O legado da conquista",
         paragraphs: [
-          "Mais do que uma taça, 1939 se tornou um ponto de encontro entre as gerações que vestiram, apoiaram e preservaram o escarlate e o ouro. O feito segue como referência da força construída pelo clube desde 1909.",
-          "Esta prévia apresenta uma síntese baseada em registros históricos consultados. A versão institucional definitiva poderá incorporar documentos, fotografias e depoimentos validados pelo clube.",
+          "Mais do que uma taça, 1939 tornou-se um ponto de encontro entre as gerações que vestiram, apoiaram e preservaram o escarlate e o ouro. A conquista segue como o maior título da história do clube e uma referência permanente para o Guri Teimoso.",
         ],
       },
     ],
@@ -45,7 +58,8 @@ export const newsArticles: NewsArticle[] = [
     slug: "primeiro-jogo-oficial-1910",
     summary:
       "O registro histórico de uma vitória por 4 a 1 que abriu os primeiros capítulos da caminhada do Guri Teimoso.",
-    publishedAt: "2026-06-24",
+    reference: "1910",
+    highlight: "Primeiro jogo · 1910",
     category: "Arquivo",
     featured: false,
     content: [
@@ -56,9 +70,9 @@ export const newsArticles: NewsArticle[] = [
         ],
       },
       {
-        heading: "Memória em construção",
+        heading: "Um começo vitorioso",
         paragraphs: [
-          "Preservar datas, nomes e relatos é parte essencial de uma presença digital duradoura. Uma futura área de acervo poderá reunir documentos e contribuições da comunidade, sempre com curadoria do clube.",
+          "A vitória é um dos primeiros marcos conhecidos da caminhada do clube. Data, placar e nome do autor do primeiro gol ajudam a aproximar o presente das origens do futebol em Rio Grande.",
         ],
       },
     ],
@@ -68,20 +82,21 @@ export const newsArticles: NewsArticle[] = [
     slug: "torquato-pontes-casa-escarlate",
     summary:
       "A ligação histórica entre o Riograndense e o estádio que ocupa lugar especial na memória do clube.",
-    publishedAt: "2026-05-18",
+    reference: "Torquato Pontes",
+    highlight: "Patrimônio · Torquato Pontes",
     category: "Patrimônio",
     featured: false,
     content: [
       {
         paragraphs: [
           "O Football Club Riograndense é historicamente associado ao Estádio Torquato Pontes. Registros do próprio clube situam a antiga casa na Rua Buarque de Macedo, em Rio Grande.",
-          "Endereço, capacidade e condições atuais precisam ser confirmados diretamente com a direção antes de uma publicação oficial. Por isso, esta prévia trata o estádio como patrimônio de memória, sem apresentar dados atuais ainda não validados.",
+          "O nome permanece ligado às lembranças do futebol na cidade e à trajetória escarlate ao longo das gerações.",
         ],
       },
       {
-        heading: "Uma seção pronta para crescer",
+        heading: "Um nome na história do clube",
         paragraphs: [
-          "A área dedicada ao estádio foi preparada para receber futuramente informações oficiais, orientações de acesso, registros históricos e imagens autorizadas pelo clube.",
+          "Mais do que um endereço, o Torquato Pontes ocupa um lugar afetivo na história do Riograndense e de quem acompanhou o Guri Teimoso.",
         ],
       },
     ],
@@ -91,7 +106,8 @@ export const newsArticles: NewsArticle[] = [
     slug: "117-anos-de-identidade-e-resistencia",
     summary:
       "Vermelho escarlate, amarelo ouro e uma história iniciada em 11 de julho de 1909, no extremo sul do Brasil.",
-    publishedAt: "2026-04-29",
+    reference: "117 anos",
+    highlight: "Desde 1909",
     category: "Clube",
     featured: false,
     content: [
@@ -102,9 +118,9 @@ export const newsArticles: NewsArticle[] = [
         ],
       },
       {
-        heading: "Presença para o próximo capítulo",
+        heading: "Um clube de Rio Grande",
         paragraphs: [
-          "Uma presença digital oficial pode organizar essa memória e oferecer ao clube um canal simples para publicar notícias no futuro. Nesta primeira fase, os conteúdos são locais e demonstrativos; a arquitetura já permite trocar a fonte por um CMS sem reconstruir a interface.",
+          "Há mais de um século, o nome Guri Teimoso acompanha a identidade de um clube profundamente ligado à cidade de Rio Grande e à memória do futebol no extremo sul do Brasil.",
         ],
       },
     ],

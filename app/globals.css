@@ -403,6 +403,12 @@ button {
   margin: 0 0 28px;
 }
 
+.news-heading-action {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
 /* Home hero */
 .home-hero {
   position: relative;
@@ -688,6 +694,10 @@ button {
   color: var(--scarlet);
 }
 
+.news-meta strong {
+  font-weight: 800;
+}
+
 .news-meta span::after {
   margin-left: 12px;
   color: currentColor;
@@ -763,17 +773,12 @@ button {
   inset: 0;
   display: grid;
   place-items: center;
+  padding: 34px;
   color: rgba(185, 22, 23, 0.13);
-  font: 900 70px/1 var(--display);
+  font: 900 clamp(36px, 4.5vw, 70px)/0.84 var(--display);
+  text-align: center;
+  text-transform: uppercase;
   transform: rotate(-15deg);
-}
-
-.demo-note {
-  margin: 22px 0 0;
-  color: #6f6661;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
 }
 
 /* Home history */
@@ -1122,6 +1127,10 @@ button {
   text-transform: uppercase;
 }
 
+.page-hero-compact h1 {
+  font-size: clamp(72px, 9vw, 136px);
+}
+
 .page-hero h1 span,
 .not-found h1 span {
   color: transparent;
@@ -1205,8 +1214,10 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
   min-height: 520px;
   padding: clamp(40px, 6vw, 84px);
+  overflow: hidden;
 }
 
 .color-block > span {
@@ -1465,54 +1476,7 @@ button {
   line-height: 1.75;
 }
 
-.source-note {
-  background: var(--gold);
-}
-
-.source-note .container {
-  display: grid;
-  grid-template-columns: 0.4fr 1.6fr;
-  gap: 60px;
-}
-
-.source-note span {
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.source-note p {
-  max-width: 780px;
-  margin: 0;
-  font-size: clamp(18px, 2vw, 26px);
-  line-height: 1.55;
-}
-
 /* News index and filters */
-.content-disclaimer {
-  display: grid;
-  grid-template-columns: 0.45fr 1.55fr;
-  gap: 48px;
-  margin-bottom: 64px;
-  padding: 26px;
-  border-left: 5px solid var(--scarlet);
-  background: var(--paper);
-}
-
-.content-disclaimer strong {
-  font: 800 22px/1 var(--display);
-  text-transform: uppercase;
-}
-
-.content-disclaimer p {
-  max-width: 690px;
-  margin: 0;
-  color: #5b524e;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1693,11 +1657,24 @@ button {
   text-transform: uppercase;
 }
 
-.article-aside p {
-  margin: 18px 0 0;
-  color: #6b625d;
-  font-size: 11px;
-  line-height: 1.65;
+.article-aside a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--scarlet);
+  color: var(--scarlet);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: gap 180ms ease;
+}
+
+.article-aside a:hover,
+.article-aside a:focus-visible {
+  gap: 22px;
 }
 
 .article-body {
@@ -1726,6 +1703,46 @@ button {
   margin: 0.08em 0.12em 0 0;
   color: var(--scarlet);
   font: 900 4.3em/0.7 var(--display);
+}
+
+.article-highlight {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin-top: 52px;
+  padding: clamp(28px, 5vw, 54px);
+  overflow: hidden;
+  border: 1px solid rgba(185, 22, 23, 0.24);
+  background: var(--scarlet);
+  color: var(--cream);
+  isolation: isolate;
+}
+
+.article-highlight::after {
+  position: absolute;
+  right: -42px;
+  bottom: -80px;
+  z-index: -1;
+  width: 240px;
+  aspect-ratio: 1;
+  border: 28px solid rgba(253, 228, 3, 0.13);
+  border-radius: 50%;
+  content: "";
+}
+
+.article-highlight span {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.article-highlight strong {
+  max-width: 620px;
+  font: 900 clamp(48px, 7vw, 92px)/0.82 var(--display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
 }
 
 .back-link {
@@ -1843,32 +1860,6 @@ button {
   line-height: 1.75;
 }
 
-.stadium-detail-copy ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line-light);
-}
-
-.stadium-detail-copy li {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  min-height: 58px;
-  border-bottom: 1px solid var(--line-light);
-  font: 700 17px/1 var(--display);
-  text-transform: uppercase;
-}
-
-.stadium-detail-copy li span {
-  color: var(--gold);
-  font: 800 9px/1 var(--body);
-}
-
-.stadium-archive {
-  background: var(--gold);
-}
-
 /* Footer */
 .site-footer {
   padding-top: 86px;
@@ -1922,9 +1913,6 @@ button {
 }
 
 .footer-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
   padding-block: 46px;
   border-top: 1px solid var(--line-light);
 }
@@ -1946,26 +1934,6 @@ button {
 
 .footer-links nav a:hover {
   color: var(--gold);
-}
-
-.social-placeholder {
-  display: grid;
-  justify-items: end;
-  gap: 8px;
-  text-align: right;
-}
-
-.social-placeholder span {
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.social-placeholder small {
-  color: #786d67;
-  font-size: 10px;
 }
 
 .footer-bottom {
@@ -2182,6 +2150,10 @@ button {
     padding-bottom: 0;
   }
 
+  .news-heading-action {
+    justify-content: flex-start;
+  }
+
   .section-heading h2,
   .manifesto-grid h2,
   .stadium-copy h2,
@@ -2282,6 +2254,11 @@ button {
     font-size: clamp(68px, 19vw, 108px);
   }
 
+  .page-hero-compact h1 {
+    font-size: clamp(62px, 16.5vw, 94px);
+    line-height: 0.8;
+  }
+
   .page-hero-intro {
     font-size: 14px;
   }
@@ -2313,7 +2290,7 @@ button {
   }
 
   .color-block strong {
-    font-size: 28vw;
+    font-size: min(25vw, 190px);
   }
 
   .values-grid {
@@ -2360,8 +2337,8 @@ button {
   }
 
   .timeline-item.is-featured {
-    margin-inline: -14px;
-    padding-inline: 14px;
+    margin-inline: -12px;
+    padding-inline: 12px;
   }
 
   .history-1939,
@@ -2369,14 +2346,8 @@ button {
     min-height: 650px;
   }
 
-  .source-note .container,
-  .content-disclaimer,
   .article-layout {
     grid-template-columns: 1fr;
-  }
-
-  .content-disclaimer {
-    gap: 18px;
   }
 
   .article-hero {
@@ -2416,13 +2387,7 @@ button {
   }
 
   .footer-links {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .social-placeholder {
-    justify-items: start;
-    text-align: left;
+    padding-block: 34px;
   }
 
   .footer-bottom {
@@ -2432,6 +2397,10 @@ button {
 }
 
 @media (max-width: 480px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
   .brand > span {
     display: none;
   }
@@ -2442,6 +2411,10 @@ button {
 
   .home-hero h1 {
     font-size: 22.5vw;
+  }
+
+  .hero-grid {
+    padding-top: 122px;
   }
 
   .crest-stage {
@@ -2456,6 +2429,17 @@ button {
   .hero-footer {
     gap: 10px;
     font-size: 7px;
+  }
+
+  .hero-rule {
+    width: 18px;
+  }
+
+  .identity-track {
+    gap: 16px;
+    min-height: 64px;
+    padding-inline: 16px;
+    font-size: 19px;
   }
 
   .news-card-content {
@@ -2494,9 +2478,124 @@ button {
     font-size: 39px;
   }
 
+  .footer-links nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .footer-links nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .facts-content dl > div {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+}
+
+@media (max-width: 430px) {
+  .section {
+    padding-block: 78px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    letter-spacing: 0.15em;
+  }
+
+  .eyebrow::before {
+    width: 24px;
+  }
+
+  .page-hero {
+    min-height: 570px;
+    padding-top: 112px;
+  }
+
+  .page-hero-inner {
+    padding-block: 42px 72px;
+  }
+
+  .page-hero h1 {
+    font-size: 18vw;
+  }
+
+  .page-hero-compact h1 {
+    font-size: 15.7vw;
+  }
+
+  .page-hero-number {
+    right: -0.1em;
+    bottom: -0.1em;
+    font-size: 190px;
+  }
+
+  .page-hero-intro {
+    margin-top: 30px;
+    padding-left: 16px;
+    line-height: 1.65;
+  }
+
+  .section-heading h2,
+  .manifesto-grid h2,
+  .stadium-copy h2,
+  .champion-copy h2,
+  .closing-inner h2,
+  .inline-cta h2,
+  .history-1939-content h2,
+  .stadium-detail-copy h2 {
+    font-size: clamp(48px, 15vw, 66px);
+  }
+
+  .timeline-item time {
+    font-size: 68px;
+  }
+
+  .article-hero h1 {
+    font-size: clamp(46px, 14vw, 64px);
+  }
+
+  .article-highlight strong {
+    font-size: 48px;
+  }
+
+  .stadium-field strong {
+    font-size: 20vw;
+  }
+
+  .footer-top {
+    gap: 34px;
+  }
+
+  .footer-brand {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .home-hero h1 {
+    font-size: 21.5vw;
+  }
+
+  .champion-stamp {
+    right: 0;
+    width: 92px;
+  }
+
+  .news-card-content {
+    padding: 20px;
+  }
+
+  .news-card h3,
+  .news-card:not(.is-large) h3 {
+    font-size: 31px;
+  }
+
+  .page-hero-compact h1 {
+    font-size: 15.3vw;
   }
 }
 

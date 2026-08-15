@@ -57,26 +57,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="identity-band" aria-label="Manifesto de identidade">
-        <div className="identity-track">
-          <span>Tradição</span><i>✦</i><span>Resistência</span><i>✦</i>
-          <span>Escarlate e ouro</span><i>✦</i><span>Desde 1909</span><i>✦</i>
-          <span>Guri Teimoso</span><i>✦</i><span>Rio Grande</span><i>✦</i>
-        </div>
-      </section>
-
       <section className="section news-section">
         <div className="container">
           <div className="section-heading" data-reveal>
             <div>
-              <p className="eyebrow eyebrow-dark">Caderno do Guri</p>
-              <h2>Histórias que<br />mantêm o clube vivo.</h2>
+              <p className="eyebrow eyebrow-dark">Últimas notícias</p>
+              <h2>O Guri Teimoso<br />dentro e fora de campo.</h2>
             </div>
-            <div className="section-heading-aside">
-              <p>
-                Uma estrutura editorial pronta para receber as notícias oficiais
-                e organizar o acervo do Riograndense.
-              </p>
+            <div className="section-heading-aside news-heading-action">
               <Link className="text-link" href="/noticias">Ver todas as notícias <span>↗</span></Link>
             </div>
           </div>
@@ -86,9 +74,15 @@ export default function Home() {
               <NewsCard article={article} large={index === 0} key={article.slug} />
             ))}
           </div>
-          <p className="demo-note">
-            Conteúdo demonstrativo elaborado a partir do material histórico pesquisado.
-          </p>
+        </div>
+      </section>
+
+      <section className="identity-band" aria-label="Marcos da identidade do clube">
+        <div className="identity-track">
+          <span>117 anos de história</span><i>✦</i>
+          <span>Campeão Gaúcho · 1939</span><i>✦</i>
+          <span>Rio Grande · RS</span><i>✦</i>
+          <span>Guri Teimoso</span><i>✦</i>
         </div>
       </section>
 
@@ -172,8 +166,8 @@ export default function Home() {
             <p className="eyebrow eyebrow-dark">A casa na memória</p>
             <h2>Torquato<br />Pontes.</h2>
             <p>
-              Um nome historicamente ligado ao clube e ao futebol de Rio Grande.
-              Nesta prévia, só apresentamos informações confirmadas pelo acervo histórico.
+              O Torquato Pontes faz parte da memória do Football Club Riograndense
+              e da história do futebol na cidade de Rio Grande.
             </p>
             <Link className="button button-dark" href="/estadio">
               Conheça esta história <span aria-hidden="true">↗</span>
