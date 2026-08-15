@@ -605,6 +605,11 @@ button {
   background: var(--wine);
 }
 
+.guri-art-hero {
+  padding-top: 92px;
+  background: var(--ink);
+}
+
 .guri-art-frame {
   position: relative;
   width: 100%;
@@ -616,6 +621,11 @@ button {
 .guri-art-frame img {
   object-fit: cover;
   object-position: 50% 50%;
+}
+
+.guri-art-hero .guri-art-frame {
+  height: clamp(80svh, 52.51vw, 95svh);
+  aspect-ratio: auto;
 }
 
 /* News cards */
@@ -630,6 +640,16 @@ button {
   grid-template-columns: 1.25fr 0.75fr;
   grid-template-rows: repeat(2, minmax(300px, auto));
   gap: 18px;
+}
+
+.news-grid-single {
+  grid-template-columns: 1fr;
+  grid-template-rows: none;
+}
+
+.news-grid-single .news-card.is-large {
+  grid-row: auto;
+  min-height: clamp(560px, 52vw, 720px);
 }
 
 .news-card {
@@ -2166,6 +2186,15 @@ button {
     object-position: 48% 50%;
   }
 
+  .guri-art-hero .guri-art-frame {
+    height: clamp(230px, 60.6vw, 496px);
+    aspect-ratio: auto;
+  }
+
+  .guri-art-hero {
+    padding-top: 78px;
+  }
+
   .section-heading {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -2470,6 +2499,10 @@ button {
 
   .guri-art-frame img {
     object-position: 50% 50%;
+  }
+
+  .news-grid-single .news-card.is-large {
+    min-height: 460px;
   }
 
   .news-card-content {

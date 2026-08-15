@@ -13,47 +13,15 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main id="conteudo">
-      <section className="home-hero" aria-labelledby="hero-title">
-        <div className="hero-rings" aria-hidden="true" />
-        <div className="hero-grid container">
-          <div className="hero-copy" data-reveal>
-            <p className="eyebrow">Football Club Riograndense · Desde 1909</p>
-            <h1 id="hero-title">
-              Guri
-              <span>Teimoso</span>
-            </h1>
-            <p className="hero-intro">
-              Tradição escarlate no extremo sul do Brasil. Uma história de
-              resistência que atravessa gerações.
-            </p>
-            <Link className="button" href="/historia">
-              Conheça nossa história <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
-          <div className="crest-stage" data-reveal>
-            <span className="year-orbit" aria-hidden="true">1909</span>
-            <div className="crest-halo">
-              <Image
-                src="/brand/escudo-riograndense.jpeg"
-                alt="Escudo do Football Club Riograndense"
-                width={1254}
-                height={1254}
-                sizes="(max-width: 820px) 72vw, 36vw"
-                priority
-              />
-            </div>
-            <div className="champion-stamp">
-              <small>Campeão Gaúcho</small>
-              <strong>1939</strong>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-footer container" aria-label="Marcos do clube">
-          <span>11 · 07 · 1909</span>
-          <span className="hero-rule" />
-          <span>Rio Grande · Extremo Sul</span>
+      <section className="guri-art-section guri-art-hero" aria-label="Guri Teimoso">
+        <div className="guri-art-frame" data-reveal>
+          <Image
+            src="/brand/arte-guri-teimoso.png"
+            alt="Arte institucional Guri Teimoso do Football Club Riograndense"
+            fill
+            sizes="100vw"
+            priority
+          />
         </div>
       </section>
 
@@ -69,22 +37,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="news-grid">
-            {newsArticles.slice(0, 3).map((article, index) => (
-              <NewsCard article={article} large={index === 0} key={article.slug} />
-            ))}
+          <div className="news-grid news-grid-single">
+            <NewsCard article={newsArticles[0]} large />
           </div>
-        </div>
-      </section>
-
-      <section className="guri-art-section" aria-label="Arte institucional do Guri Teimoso">
-        <div className="guri-art-frame" data-reveal>
-          <Image
-            src="/brand/arte-guri-teimoso.png"
-            alt="Arte institucional Guri Teimoso do Football Club Riograndense"
-            fill
-            sizes="100vw"
-          />
         </div>
       </section>
 
@@ -135,55 +90,6 @@ export default function Home() {
           <Link className="button button-outline" href="/historia">
             Percorrer a linha do tempo <span aria-hidden="true">↗</span>
           </Link>
-        </div>
-      </section>
-
-      <section className="champion-section">
-        <div className="champion-copy" data-reveal>
-          <p className="eyebrow eyebrow-dark">O ano inesquecível</p>
-          <h2>Campeão<br />Gaúcho.</h2>
-          <p>
-            Em 1939, o Riograndense escreveu seu nome entre os campeões do estado.
-            Uma conquista que ainda reverbera no extremo sul.
-          </p>
-          <Link className="text-link" href="/noticias/1939-o-ano-do-titulo-gaucho">
-            Relembre a conquista <span>↗</span>
-          </Link>
-        </div>
-        <div className="champion-visual" aria-label="Ano do título: 1939" data-reveal>
-          <span className="champion-prefix">19</span>
-          <strong>39</strong>
-          <div className="champion-seal">
-            <Image
-              src="/brand/escudo-riograndense.jpeg"
-              alt=""
-              aria-hidden="true"
-              width={1254}
-              height={1254}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="stadium-teaser section">
-        <div className="container stadium-grid">
-          <div className="stadium-graphic" aria-hidden="true" data-reveal>
-            <span className="stadium-ring stadium-ring-one" />
-            <span className="stadium-ring stadium-ring-two" />
-            <strong>TP</strong>
-            <small>Rio Grande · RS</small>
-          </div>
-          <div className="stadium-copy" data-reveal>
-            <p className="eyebrow eyebrow-dark">A casa na memória</p>
-            <h2>Torquato<br />Pontes.</h2>
-            <p>
-              O Torquato Pontes faz parte da memória do Football Club Riograndense
-              e da história do futebol na cidade de Rio Grande.
-            </p>
-            <Link className="button button-dark" href="/estadio">
-              Conheça esta história <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
         </div>
       </section>
 

@@ -33,7 +33,9 @@ test("renders the institutional home", async () => {
   assert.match(html, /Teimoso/);
   assert.match(html, /Campeão Gaúcho/);
   assert.match(html, /1939/);
-  assert.match(html, /11 · 07 · 1909/);
+  assert.match(html, /arte-guri-teimoso\.png/);
+  assert.match(html, /117 anos de história/);
+  assert.doesNotMatch(html, /home-hero|Torquato Pontes/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/);
 });
 
