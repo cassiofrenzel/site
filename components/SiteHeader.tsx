@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SocialLinks } from "@/components/SocialLinks";
+import { SiteLink as Link } from "@/components/SiteLink";
 
 const clubLinks = [
   { href: "/clube", label: "O Clube" },

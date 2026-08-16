@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { ContextualCta } from "@/components/ContextualCta";
 import { PageHero } from "@/components/PageHero";
 import { historyMilestones } from "@/data/history";
