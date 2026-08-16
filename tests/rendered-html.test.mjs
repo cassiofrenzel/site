@@ -73,3 +73,13 @@ test("renders the official navigation and confirmed social profiles", async () =
   assert.match(html, /facebook\.com\/fbcriograndense/);
   assert.doesNotMatch(html, />Estádio<\/a>/);
 });
+
+test("shows only the leading story on the news index", async () => {
+  const response = await render("/noticias");
+  const html = await response.text();
+
+  assert.match(html, /1939: o ano em que o Riograndense conquistou o Rio Grande do Sul/);
+  assert.doesNotMatch(html, /O primeiro apito: a vitória registrada em 1910/);
+  assert.doesNotMatch(html, /Torquato Pontes, um nome ligado à casa escarlate/);
+  assert.doesNotMatch(html, /117 anos de uma identidade que aprendeu a resistir/);
+});

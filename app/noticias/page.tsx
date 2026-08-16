@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function NewsPage() {
+  const featuredArticles = newsArticles.slice(0, 1);
+
   return (
     <main id="conteudo">
       <PageHero
@@ -21,7 +23,7 @@ export default function NewsPage() {
 
       <section className="section news-index">
         <div className="container">
-          <NewsFeed articles={newsArticles} />
+          <NewsFeed articles={featuredArticles} />
         </div>
       </section>
     </main>

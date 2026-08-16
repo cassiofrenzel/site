@@ -11,22 +11,28 @@ export function NewsFeed({ articles }: { articles: NewsArticle[] }) {
   const visible = category === "Todas"
     ? articles
     : articles.filter((article) => article.category === category);
+  const hasMultipleArticles = articles.length > 1;
 
   return (
     <>
-      <div className="filter-bar" aria-label="Filtrar notícias por categoria">
-        {categories.map((item) => (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={category === item}
-            onClick={() => setCategory(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-      <div className="news-listing" aria-live="polite">
+      {hasMultipleArticles ? (
+        <div className="filter-bar" aria-label="Filtrar notícias por categoria">
+          {categories.map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={category === item}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div
+        className={`news-listing${visible.length === 1 ? " news-listing-single" : ""}`}
+        aria-live="polite"
+      >
         {visible.map((article) => (
           <NewsCard key={article.slug} article={article} />
         ))}
