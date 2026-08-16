@@ -833,6 +833,10 @@ button {
   aspect-ratio: auto;
 }
 
+.guri-art-hero .guri-art-frame img {
+  object-fit: contain;
+}
+
 /* News cards */
 .news-section,
 .news-index,
@@ -3377,6 +3381,10 @@ button {
   .guri-art-hero .guri-art-frame {
     height: clamp(230px, 60.6vw, 496px);
     aspect-ratio: auto;
+  }
+
+  .guri-art-hero .guri-art-frame img {
+    object-fit: cover;
   }
 
   .guri-art-hero {
