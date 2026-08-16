@@ -4,6 +4,37 @@ import Link from "next/link";
 import { NewsCard } from "@/components/NewsCard";
 import { newsArticles } from "@/data/news";
 
+const portalLinks = [
+  {
+    href: "/elenco",
+    title: "Elenco",
+    copy: "Quem entra em campo pelo escarlate e ouro.",
+    action: "Ver elenco",
+    marker: "11",
+  },
+  {
+    href: "/ingressos",
+    title: "Ingressos",
+    copy: "Seu lugar perto do Guri Teimoso.",
+    action: "Ver ingressos",
+    marker: "90'",
+  },
+  {
+    href: "/socio",
+    title: "Seja sócio",
+    copy: "Faça parte de quem mantém essa história viva.",
+    action: "Conhecer",
+    marker: "+",
+  },
+  {
+    href: "/patrocinios",
+    title: "Patrocine o Guri",
+    copy: "Sua marca junto de uma história centenária.",
+    action: "Saiba mais",
+    marker: "1909",
+  },
+];
+
 export const metadata: Metadata = {
   title: "Guri Teimoso — Desde 1909",
   description:
@@ -49,6 +80,28 @@ export default function Home() {
           <span>Campeão Gaúcho · 1939</span><i>✦</i>
           <span>Rio Grande · RS</span><i>✦</i>
           <span>Guri Teimoso</span><i>✦</i>
+        </div>
+      </section>
+
+      <section className="portal-hub section">
+        <div className="container">
+          <div className="portal-hub-heading" data-reveal>
+            <p className="eyebrow eyebrow-dark">Mais Riograndense</p>
+            <h2>Viva o Guri.</h2>
+          </div>
+          <div className="portal-link-grid">
+            {portalLinks.map((item, index) => (
+              <Link className={`portal-link-card portal-link-${index + 1}`} href={item.href} key={item.href} data-reveal>
+                <span className="portal-card-index">0{index + 1}</span>
+                <span className="portal-card-marker" aria-hidden="true">{item.marker}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.copy}</p>
+                  <strong>{item.action} <span aria-hidden="true">→</span></strong>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

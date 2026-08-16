@@ -66,6 +66,10 @@ const organizationSchema = {
   name: "Football Club Riograndense",
   foundingDate: "1909-07-11",
   sport: "Football",
+  sameAs: [
+    "https://www.instagram.com/fbcriograndensers/",
+    "https://www.facebook.com/fbcriograndense/",
+  ],
   location: {
     "@type": "Place",
     name: "Rio Grande, Rio Grande do Sul, Brasil",

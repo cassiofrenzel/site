@@ -35,6 +35,8 @@ test("renders the institutional home", async () => {
   assert.match(html, /1939/);
   assert.match(html, /arte-guri-teimoso\.png/);
   assert.match(html, /117 anos de história/);
+  assert.match(html, /Viva o Guri/);
+  assert.match(html, /Patrocine o Guri/);
   assert.doesNotMatch(html, /home-hero|Torquato Pontes/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/);
 });
@@ -43,7 +45,11 @@ test("renders every primary route", async () => {
   const routes = [
     ["/clube", /O clube do/],
     ["/historia", /O tempo passa/],
+    ["/elenco", /Elenco profissional/],
     ["/noticias", /Notícias/],
+    ["/ingressos", /Nenhuma venda aberta no momento/],
+    ["/socio", /Um clube feito por quem está junto/],
+    ["/patrocinios", /Quero patrocinar/],
     ["/estadio", /Torquato/],
     ["/noticias/1939-o-ano-do-titulo-gaucho", /o ano em que o Riograndense conquistou o Rio Grande do Sul/],
   ];
@@ -53,4 +59,17 @@ test("renders every primary route", async () => {
     assert.equal(response.status, 200, pathname);
     assert.match(await response.text(), expected, pathname);
   }
+});
+
+test("renders the official navigation and confirmed social profiles", async () => {
+  const response = await render("/clube");
+  const html = await response.text();
+
+  assert.match(html, /href="\/elenco"/);
+  assert.match(html, /href="\/ingressos"/);
+  assert.match(html, /href="\/socio"/);
+  assert.match(html, /href="\/patrocinios"/);
+  assert.match(html, /instagram\.com\/fbcriograndensers/);
+  assert.match(html, /facebook\.com\/fbcriograndense/);
+  assert.doesNotMatch(html, />Estádio<\/a>/);
 });

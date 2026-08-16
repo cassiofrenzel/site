@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -6,9 +7,13 @@ type PageHeroProps = {
   intro: string;
   number?: string;
   compact?: boolean;
+  action?: {
+    href: string;
+    label: string;
+  };
 };
 
-export function PageHero({ eyebrow, title, intro, number, compact = false }: PageHeroProps) {
+export function PageHero({ eyebrow, title, intro, number, compact = false, action }: PageHeroProps) {
   return (
     <section className={`page-hero${compact ? " page-hero-compact" : ""}`}>
       <div className="page-hero-ring" aria-hidden="true" />
@@ -17,6 +22,11 @@ export function PageHero({ eyebrow, title, intro, number, compact = false }: Pag
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p className="page-hero-intro">{intro}</p>
+        {action ? (
+          <Link className="button page-hero-action" href={action.href}>
+            {action.label} <span aria-hidden="true">↘</span>
+          </Link>
+        ) : null}
       </div>
     </section>
   );

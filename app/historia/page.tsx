@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContextualCta } from "@/components/ContextualCta";
 import { PageHero } from "@/components/PageHero";
 import { historyMilestones } from "@/data/history";
 
@@ -66,6 +67,14 @@ export default function HistoryPage() {
           </Link>
         </div>
       </section>
+
+      <ContextualCta
+        eyebrow="Identidade Riograndense"
+        title="Conheça os símbolos e valores que atravessam essa história."
+        href="/clube"
+        label="Conhecer o clube"
+        light
+      />
 
     </main>
   );

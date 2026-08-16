@@ -4,44 +4,65 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SocialLinks } from "@/components/SocialLinks";
 
-const navigation = [
-  { href: "/", label: "Início" },
-  { href: "/clube", label: "Clube" },
+const clubLinks = [
+  { href: "/clube", label: "O Clube" },
   { href: "/historia", label: "História" },
+  { href: "/elenco", label: "Elenco" },
+];
+
+const mainLinks = [
   { href: "/noticias", label: "Notícias" },
-  { href: "/estadio", label: "Estádio" },
+  { href: "/ingressos", label: "Ingressos" },
+  { href: "/socio", label: "Sócio" },
+  { href: "/patrocinios", label: "Patrocínios" },
 ];
 
 function isCurrentPath(pathname: string, href: string) {
   if (href === "/") return pathname === href;
-  return pathname.startsWith(href);
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const firstLink = useRef<HTMLAnchorElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [clubOpen, setClubOpen] = useState(false);
+  const firstMobileLink = useRef<HTMLAnchorElement>(null);
+  const mobileMenu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const clubDropdown = useRef<HTMLDivElement>(null);
+  const clubButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!clubDropdown.current?.contains(event.target as Node)) setClubOpen(false);
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    firstLink.current?.focus();
+    firstMobileLink.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
+        setMobileOpen(false);
         toggle.current?.focus();
+        return;
       }
 
       if (event.key === "Tab") {
-        const links = Array.from(menu.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
-        const first = links[0];
-        const last = links.at(-1);
+        const controls = Array.from(
+          mobileMenu.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? [],
+        );
+        const first = controls[0];
+        const last = controls.at(-1);
         if (!first || !last) return;
 
         if (event.shiftKey && document.activeElement === first) {
@@ -59,7 +80,14 @@ export function SiteHeader() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [mobileOpen]);
+
+  const focusClubLink = (position: "first" | "last") => {
+    window.setTimeout(() => {
+      const links = clubDropdown.current?.querySelectorAll<HTMLAnchorElement>(".club-dropdown-menu a");
+      links?.[position === "first" ? 0 : links.length - 1]?.focus();
+    }, 0);
+  };
 
   return (
     <header className="header-shell">
@@ -78,26 +106,87 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="desktop-nav" aria-label="Navegação principal">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
-              href={item.href}
+        <div className="desktop-header-actions">
+          <nav className="desktop-nav" aria-label="Navegação principal">
+            <div
+              className={`club-dropdown ${clubOpen ? "is-open" : ""}`}
+              ref={clubDropdown}
             >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+              <button
+                ref={clubButton}
+                aria-controls="club-dropdown-menu"
+                aria-expanded={clubOpen}
+                aria-haspopup="true"
+                className={clubLinks.some((item) => isCurrentPath(pathname, item.href)) ? "is-current" : ""}
+                onClick={() => setClubOpen((value) => !value)}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowDown") {
+                    event.preventDefault();
+                    setClubOpen(true);
+                    focusClubLink("first");
+                  } else if (event.key === "ArrowUp") {
+                    event.preventDefault();
+                    setClubOpen(true);
+                    focusClubLink("last");
+                  } else if (event.key === "Escape") {
+                    setClubOpen(false);
+                  }
+                }}
+                type="button"
+              >
+                Clube <span aria-hidden="true">⌄</span>
+              </button>
+              <div className="club-dropdown-menu" id="club-dropdown-menu">
+                {clubLinks.map((item, index) => (
+                  <Link
+                    aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                    href={item.href}
+                    key={item.href}
+                    tabIndex={clubOpen ? 0 : -1}
+                    onClick={() => setClubOpen(false)}
+                    onKeyDown={(event) => {
+                      const links = Array.from(
+                        clubDropdown.current?.querySelectorAll<HTMLAnchorElement>(".club-dropdown-menu a") ?? [],
+                      );
+                      if (event.key === "ArrowDown") {
+                        event.preventDefault();
+                        links[(index + 1) % links.length]?.focus();
+                      } else if (event.key === "ArrowUp") {
+                        event.preventDefault();
+                        links[(index - 1 + links.length) % links.length]?.focus();
+                      } else if (event.key === "Escape") {
+                        setClubOpen(false);
+                        clubButton.current?.focus();
+                      }
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {mainLinks.map((item) => (
+              <Link
+                key={item.href}
+                aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                href={item.href}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <SocialLinks className="header-social-links" />
+        </div>
 
         <button
           ref={toggle}
           className="nav-toggle"
           type="button"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
+          aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setMobileOpen((value) => !value)}
         >
           <span />
           <span />
@@ -105,30 +194,64 @@ export function SiteHeader() {
       </div>
 
       <div
-        ref={menu}
-        className={`mobile-menu ${open ? "is-open" : ""}`}
+        ref={mobileMenu}
+        className={`mobile-menu ${mobileOpen ? "is-open" : ""}`}
         id="mobile-menu"
-        aria-hidden={!open}
-        aria-modal={open || undefined}
-        role={open ? "dialog" : undefined}
+        aria-hidden={!mobileOpen}
+        aria-modal={mobileOpen || undefined}
+        role={mobileOpen ? "dialog" : undefined}
       >
-        <span className="mobile-menu-year" aria-hidden="true">1909</span>
-        <nav aria-label="Navegação móvel">
-          {navigation.map((item, index) => (
+        <button
+          aria-label="Fechar menu"
+          className="mobile-menu-backdrop"
+          onClick={() => setMobileOpen(false)}
+          tabIndex={-1}
+          type="button"
+        />
+        <div className="mobile-menu-panel">
+          <span className="mobile-menu-year" aria-hidden="true">1909</span>
+          <nav aria-label="Navegação móvel">
             <Link
-              key={item.href}
-              ref={index === 0 ? firstLink : undefined}
-              aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
-              href={item.href}
-              tabIndex={open ? 0 : -1}
-              onClick={() => setOpen(false)}
+              ref={firstMobileLink}
+              aria-current={pathname === "/" ? "page" : undefined}
+              href="/"
+              tabIndex={mobileOpen ? 0 : -1}
+              onClick={() => setMobileOpen(false)}
             >
-              <span>0{index + 1}</span>
-              {item.label}
+              Início
             </Link>
-          ))}
-        </nav>
-        <p>Guri Teimoso · Desde 1909</p>
+            <div className="mobile-menu-group">
+              <p>Clube</p>
+              {clubLinks.map((item) => (
+                <Link
+                  aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                  href={item.href}
+                  key={item.href}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+            {mainLinks.map((item) => (
+              <Link
+                key={item.href}
+                aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                href={item.href}
+                tabIndex={mobileOpen ? 0 : -1}
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="mobile-social-block">
+            <p>Siga o Guri</p>
+            <SocialLinks />
+          </div>
+          <p className="mobile-menu-signature">Guri Teimoso · Desde 1909</p>
+        </div>
       </div>
     </header>
   );
